@@ -78,12 +78,6 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     )
 })
 function コイン初期化 () {
-    コインの行列の配列 = [
-    "6,1",
-    "6,2",
-    "6,3",
-    "6,4"
-    ]
     for (let コインの行列 of コインの行列の配列) {
         行列の配列 = コインの行列.split(",")
         コインの行 = parseFloat(行列の配列[0])
@@ -214,8 +208,14 @@ let コインの位置: tiles.Location = null
 let コインの列 = 0
 let コインの行 = 0
 let 行列の配列: string[] = []
-let コインの行列の配列: string[] = []
 let プレイヤー: Sprite = null
+let コインの行列の配列: string[] = []
+コインの行列の配列 = [
+"6,1",
+"6,2",
+"6,3",
+"6,4"
+]
 タイルマップ初期化()
 プレイヤー初期化()
 コイン初期化()
