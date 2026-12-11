@@ -1,0 +1,163 @@
+<xml xmlns="https://developers.google.com/blockly/xml"><variables><variable type="KIND_SpriteKind" id="5?[=DDw*LLeq0AJ!6=7T">Object</variable><variable type="KIND_SpriteKind" id=";.m`]O!k/o}2~7=f)1Xz">Player</variable><variable type="KIND_SpriteKind" id="~}F-|/!zTX2_ZTeU0%[N">Projectile</variable><variable type="KIND_SpriteKind" id="_Y0WJK8#E#3W7?{/Ur6c">Food</variable><variable type="KIND_SpriteKind" id="?4u3m8Yr:|^BvWG:L2p8">Enemy</variable><variable id="aas0vFZOS:7cj%J|Wui}">プレイヤー</variable><variable id="xSj#O,N~=c7;M5puRor`">コインの行列の配列</variable><variable id="riop.cdD`o7Bf$0s:6ZZ">コインの行列</variable><variable id="Bby?}[oo[d*(_rKo6s.U">コイン</variable><variable id="{kj#MKyAj=Wu]]VBAs,-">文字列の配列</variable><variable id="Ce%TG^TL3Tuy#aa5+lL_">行列の配列</variable><variable id="|B${N9:M1j8.K7j(S(KN">コインの行</variable><variable id="~j{7R}!N/,JQyBu{$SMf">コインの列</variable><variable id="4NwMeZR.nIF`n9|sFiFB">配列</variable><variable id="-cl=Ar)nrjATBjGF{2vn">コインの位置</variable></variables><block type="pxt-on-start" id="eJmk=r(yDu~-9NnQ{NCS" x="0" y="0"><statement name="HANDLER"><block type="function_call" id="^^Lw@CbVR;|egbrb-~lr"><mutation name="タイルマップ初期化" functionid=",#*k6%RL[r)E=9%Iq#RJ"></mutation><next><block type="function_call" id="uIFSq*ckr8m2U/0sU84H"><mutation name="プレイヤー初期化" functionid="ryauRp$CGDF0!{gA5?QL"></mutation><next><block type="function_call" id="42scFc[]F;s|b.-8YT$}"><mutation name="コイン初期化" functionid="K.(UKtV4#q:)3xgG35y}"></mutation></block></next></block></next></block></statement></block><block type="keyonevent" id="@BY5g$RC}bTSaG2t,Cq." x="293" y="0"><field name="button">controller.right</field><field name="event">ControllerButtonEvent.Pressed</field><statement name="HANDLER"><block type="run_image_animation" id="u=YR?5)Dr6A3s|r!ztZA"><value name="sprite"><block type="variables_get" id="!`a:Sz))Kbw8(%~s569,"><field name="VAR" id="aas0vFZOS:7cj%J|Wui}">プレイヤー</field></block></value><value name="frames"><shadow type="animation_editor" id="DFiEB}RB$T*Jkus~h]s."><field name="frames">[img`
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e 4 d d d d f . . . 
+. . . . f f e e 4 4 4 e f . . . 
+. . . . . 4 d d e 2 2 2 f . . . 
+. . . . . e d d e 2 2 2 f . . . 
+. . . . . f e e f 4 5 5 f . . . 
+. . . . . . f f f f f f . . . . 
+. . . . . . . f f f . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e e e d d d f . . . 
+. . . . . f 4 d d e 4 e f . . . 
+. . . . . f e d d e 2 2 f . . . 
+. . . . f f f e e f 5 5 f f . . 
+. . . . f f f f f f f f f f . . 
+. . . . . f f . . . f f f . . . 
+`,img`
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e 4 d d d d f . . . 
+. . . . f f e e 4 4 4 e f . . . 
+. . . . . 4 d d e 2 2 2 f . . . 
+. . . . . e d d e 2 2 2 f . . . 
+. . . . . f e e f 4 5 5 f . . . 
+. . . . . . f f f f f f . . . . 
+. . . . . . . f f f . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e 4 d d d d f . . . 
+. . . . 4 d d e 4 4 4 e f . . . 
+. . . . e d d e 2 2 2 2 f . . . 
+. . . . f e e f 4 4 5 5 f f . . 
+. . . . f f f f f f f f f f . . 
+. . . . . f f . . . f f f . . . 
+`]</field><data>{"commentRefs":[],"fieldData":{"frames":null}}</data></shadow></value><value name="frameInterval"><shadow type="timePicker" id="U6):P!/HHDNiU/U:gh])"><field name="ms">500</field></shadow></value><value name="loop"><shadow type="toggleOnOff" id="u5N=I-SAZWl5G0=,geZI"><field name="on">true</field></shadow></value></block></statement></block><block type="keyonevent" id="as+r43,b8s+[nE=I4Ztf" x="0" y="319"><field name="button">controller.right</field><field name="event">ControllerButtonEvent.Repeated</field><statement name="HANDLER"><block type="Sprite_blockCombine_change" id="MP{7(zdDZZF$g,oo77aN"><field name="property">Sprite.x@set</field><value name="mySprite"><block type="variables_get" id="w/TVin*6hX96KN=RKru%"><field name="VAR" id="aas0vFZOS:7cj%J|Wui}">プレイヤー</field></block></value><value name="value"><shadow type="math_number" id="eVtwZl?E9fzNDE][{lIl"><field name="NUM">1</field></shadow></value></block></statement></block><block type="keyonevent" id="y.8WLoZvA_:6-RJ`A%do" x="477" y="319"><field name="button">controller.left</field><field name="event">ControllerButtonEvent.Pressed</field><statement name="HANDLER"><block type="run_image_animation" id="H:gQ3?,ILUTN|SI(9dz["><value name="sprite"><block type="variables_get" id="k)JNxcJ`6r(~3*SWmrI/"><field name="VAR" id="aas0vFZOS:7cj%J|Wui}">プレイヤー</field></block></value><value name="frames"><shadow type="animation_editor" id="#FvgTc,k^=~A2JW1V,M;"><field name="frames">[img`
+. . . . f f f f f f . . . . . . 
+. . . f 2 f e e e e f f . . . . 
+. . f 2 2 2 f e e e e f f . . . 
+. . f e e e e f f e e e f . . . 
+. f e 2 2 2 2 e e f f f f . . . 
+. f 2 e f f f f 2 2 2 e f . . . 
+. f f f e e e f f f f f f f . . 
+. f e e 4 4 f b e 4 4 e f f . . 
+. . f e d d f 1 4 d 4 e e f . . 
+. . . f d d d d 4 e e e f . . . 
+. . . f e 4 4 4 e e f f . . . . 
+. . . f 2 2 2 e d d 4 . . . . . 
+. . . f 2 2 2 e d d e . . . . . 
+. . . f 5 5 4 f e e f . . . . . 
+. . . . f f f f f f . . . . . . 
+. . . . . . f f f . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . f f f f f f . . . . . . 
+. . . f 2 f e e e e f f . . . . 
+. . f 2 2 2 f e e e e f f . . . 
+. . f e e e e f f e e e f . . . 
+. f e 2 2 2 2 e e f f f f . . . 
+. f 2 e f f f f 2 2 2 e f . . . 
+. f f f e e e f f f f f f f . . 
+. f e e 4 4 f b e 4 4 e f f . . 
+. . f e d d f 1 4 d 4 e e f . . 
+. . . f d d d e e e e e f . . . 
+. . . f e 4 e d d 4 f . . . . . 
+. . . f 2 2 e d d e f . . . . . 
+. . f f 5 5 f e e f f f . . . . 
+. . f f f f f f f f f f . . . . 
+. . . f f f . . . f f . . . . . 
+`,img`
+. . . . f f f f f f . . . . . . 
+. . . f 2 f e e e e f f . . . . 
+. . f 2 2 2 f e e e e f f . . . 
+. . f e e e e f f e e e f . . . 
+. f e 2 2 2 2 e e f f f f . . . 
+. f 2 e f f f f 2 2 2 e f . . . 
+. f f f e e e f f f f f f f . . 
+. f e e 4 4 f b e 4 4 e f f . . 
+. . f e d d f 1 4 d 4 e e f . . 
+. . . f d d d d 4 e e e f . . . 
+. . . f e 4 4 4 e e f f . . . . 
+. . . f 2 2 2 e d d 4 . . . . . 
+. . . f 2 2 2 e d d e . . . . . 
+. . . f 5 5 4 f e e f . . . . . 
+. . . . f f f f f f . . . . . . 
+. . . . . . f f f . . . . . . . 
+`,img`
+. . . . . . . . . . . . . . . . 
+. . . . f f f f f f . . . . . . 
+. . . f 2 f e e e e f f . . . . 
+. . f 2 2 2 f e e e e f f . . . 
+. . f e e e e f f e e e f . . . 
+. f e 2 2 2 2 e e f f f f . . . 
+. f 2 e f f f f 2 2 2 e f . . . 
+. f f f e e e f f f f f f f . . 
+. f e e 4 4 f b e 4 4 e f f . . 
+. . f e d d f 1 4 d 4 e e f . . 
+. . . f d d d d 4 e e e f . . . 
+. . . f e 4 4 4 e d d 4 . . . . 
+. . . f 2 2 2 2 e d d e . . . . 
+. . f f 5 5 4 4 f e e f . . . . 
+. . f f f f f f f f f f . . . . 
+. . . f f f . . . f f . . . . . 
+`]</field><data>{"commentRefs":[],"fieldData":{"frames":null}}</data></shadow></value><value name="frameInterval"><shadow type="timePicker" id="+G.Lj/~n9^L^I++Z@I7_"><field name="ms">500</field></shadow></value><value name="loop"><shadow type="toggleOnOff" id="#E7Sx@sreJ0)i%}v2E$z"><field name="on">true</field></shadow></value></block></statement></block><block type="keyonevent" id="gYNW{w{7nyv0]!kQDi%g" x="0" y="638"><field name="button">controller.left</field><field name="event">ControllerButtonEvent.Repeated</field><statement name="HANDLER"><block type="Sprite_blockCombine_change" id="8z(Kfae5jn#*Q*rYm^u;"><field name="property">Sprite.x@set</field><value name="mySprite"><block type="variables_get" id="S2s!=#IL;e@y,EBf=q(3"><field name="VAR" id="aas0vFZOS:7cj%J|Wui}">プレイヤー</field></block></value><value name="value"><shadow type="math_number" id="}*PKJT0){LvqCO,Qhyll"><field name="NUM">-1</field></shadow></value></block></statement></block><block type="function_definition" id="Y(X_|s,e9gqv3hh_1q(B" x="477" y="638"><mutation name="コイン初期化" functionid="K.(UKtV4#q:)3xgG35y}"></mutation><field name="function_name">コイン初期化</field><statement name="STACK"><block type="variables_set" id="bgB]-z:.MC;_J[-M`@jy"><field name="VAR" id="xSj#O,N~=c7;M5puRor`">コインの行列の配列</field><value name="VALUE"><shadow type="math_number" id="[hPvRM_XYE-!v([rLF`4"><field name="NUM">0</field></shadow><block type="lists_create_with" id="`qKeW`+mMFLd9eT=XDV^" inline="false"><mutation items="4" horizontalafter="3"></mutation><value name="ADD0"><shadow type="text" id="9WH3_s1tbbmp{zUFXQq2"><field name="TEXT">6,1</field></shadow></value><value name="ADD1"><shadow type="text" id="h)bg(T3H~.c;/Ny{qZPy"><field name="TEXT">6,2</field></shadow></value><value name="ADD2"><shadow type="text" id="(hV`|?}vINy?5:?A`@n8"><field name="TEXT">6,3</field></shadow></value><value name="ADD3"><shadow type="text" id="a*r0xJ{,Liv!vdaJ{vED"><field name="TEXT">6,4</field></shadow></value></block></value><next><block type="pxt_controls_for_of" id="%e*q~gY3FIaO9I#E/FV?"><value name="LIST"><block type="variables_get" id="aeB-mMHx/,-Q!wMm9Un;"><field name="VAR" id="xSj#O,N~=c7;M5puRor`">コインの行列の配列</field></block></value><value name="VAR"><block type="variables_get_reporter" id="tef^LDl4y~hPQ(`6_34u" deletable="false"><field name="VAR" id="riop.cdD`o7Bf$0s:6ZZ">コインの行列</field></block></value><statement name="DO"><block type="variables_set" id="z@`9F]oAIs$[7YG[rXWP"><field name="VAR" id="Ce%TG^TL3Tuy#aa5+lL_">行列の配列</field><value name="VALUE"><shadow type="math_number" id="jt;J1hY{~(H5xNPs(Bg:"><field name="NUM">0</field></shadow><block type="string_split" id="3.bR[e_pexwk}w{p${/R"><value name="this"><shadow type="text" id="#j+Alq}b]qXZFi^2}0O`"><field name="TEXT">this</field></shadow><block type="variables_get_reporter" id="g_#ZOeRM7GaY)6V-O/4v"><field name="VAR" id="riop.cdD`o7Bf$0s:6ZZ">コインの行列</field></block></value><value name="separator"><shadow type="text" id="n:67Q,X!9$oTUI/(-R1C"><field name="TEXT">,</field></shadow></value></block></value><next><block type="variables_set" id="jJv[SS`!q*H[i4UUO)xE"><field name="VAR" id="|B${N9:M1j8.K7j(S(KN">コインの行</field><value name="VALUE"><shadow type="math_number" id="/wEVyF!Q/`?_G9/#?u*G"><field name="NUM">0</field></shadow><block type="string_parsefloat" id="RX|D~}Mw]qF?E~,91WXM"><value name="text"><shadow type="text" id="vO/}4Xi;KBVh*rzU`^Na"><field name="TEXT">123</field></shadow><block type="lists_index_get" id="M@m@l`z*[!6fL#DQfzoJ"><value name="LIST"><block type="variables_get" id="}#3-n-~V)v2eaup)}$=3"><field name="VAR" id="Ce%TG^TL3Tuy#aa5+lL_">行列の配列</field></block></value><value name="INDEX"><shadow type="math_number" id="M|d6F.(ZFycbF]o-1`RS"><field name="NUM">0</field></shadow></value></block></value></block></value><next><block type="variables_set" id="H7mXeAmFL[6yGEB?hvFy"><field name="VAR" id="~j{7R}!N/,JQyBu{$SMf">コインの列</field><value name="VALUE"><shadow type="math_number" id="|*V-rwkho:t+fY12M59Y"><field name="NUM">0</field></shadow><block type="string_parsefloat" id="}K/OWxJb|-Fi;oT!~geP"><value name="text"><shadow type="text" id="C{obe9hB(.QI];`]}ux~"><field name="TEXT">123</field></shadow><block type="lists_index_get" id="/%PG:}?A.Vqh}*u9uCv|"><value name="LIST"><block type="variables_get" id="q]lXXrbcS(s!9H.ZDiaj"><field name="VAR" id="Ce%TG^TL3Tuy#aa5+lL_">行列の配列</field></block></value><value name="INDEX"><shadow type="math_number" id="5)IcP4nYSyWUadU?njQv"><field name="NUM">1</field></shadow></value></block></value></block></value><next><block type="variables_set" id="Tuw}VO9upFaS}$urJJ3e"><field name="VAR" id="-cl=Ar)nrjATBjGF{2vn">コインの位置</field><value name="VALUE"><shadow type="math_number" id="TA*B4HMz%oavo1U5#EL?"><field name="NUM">0</field></shadow><block type="mapgettile" id="F1:^d=xec1=$(6g,PjBu"><value name="row"><shadow type="math_number" id="JDyf^ewot0)QkVq;$bBb"><field name="NUM">0</field></shadow><block type="variables_get" id="A|d~bJF3KdzK%]pJ-DZE"><field name="VAR" id="|B${N9:M1j8.K7j(S(KN">コインの行</field></block></value><value name="col"><shadow type="math_number" id="dCVpCaPm_+K*u3|fP2t}"><field name="NUM">0</field></shadow><block type="variables_get" id="EhtA^W5:~I8?}EnK*WUx"><field name="VAR" id="~j{7R}!N/,JQyBu{$SMf">コインの列</field></block></value></block></value><next><block type="variables_set" id="?Imj16HWb6P[KN=1Ck6+"><field name="VAR" id="Bby?}[oo[d*(_rKo6s.U">コイン</field><value name="VALUE"><shadow type="math_number" id="ml~Yr.RpViT*+dN]g#O{"><field name="NUM">0</field></shadow><block type="spritescreate" id="N9#iFq{ejh)etg;ba{1#"><value name="kind"><shadow type="spritekind" id="O94EMqbyH,j:ek0Pc7%_"><field name="MEMBER">Object</field></shadow></value><value name="img"><shadow type="screen_image_picker" id="f95X=XJ16MRXlb)S-]$b"><field name="img">img`
+. . . b b . . . 
+. . b 5 5 b . . 
+. b 5 1 d 5 b . 
+. b 5 1 3 5 b . 
+. c d 1 3 5 c . 
+. c d d 1 5 c . 
+. . f d d f . . 
+. . . f f . . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value></block></value><next><block type="mapplaceontile" id="Sk/nEj(h9{xK-fQKrAAr"><value name="sprite"><block type="variables_get" id="g-N]wuT9O)KWxik7OW!^"><field name="VAR" id="Bby?}[oo[d*(_rKo6s.U">コイン</field></block></value><value name="loc"><shadow type="mapgettile" id="]jO9))RNh-exFw~KUVx-"></shadow><block type="variables_get" id="u|I#GInGW%5UU#ZP1My_"><field name="VAR" id="-cl=Ar)nrjATBjGF{2vn">コインの位置</field></block></value></block></next></block></next></block></next></block></next></block></next></block></statement></block></next></block></statement></block><block type="function_definition" id="A*~V:_l?AW5){Y/Br4i/" x="0" y="1254"><mutation name="プレイヤー初期化" functionid="ryauRp$CGDF0!{gA5?QL"></mutation><field name="function_name">プレイヤー初期化</field><statement name="STACK"><block type="variables_set" id="=9JX398[oy+OvEjv%,BF"><field name="VAR" id="aas0vFZOS:7cj%J|Wui}">プレイヤー</field><value name="VALUE"><shadow type="math_number" id="@`G?kXZaOqp:%{6nOXdU"><field name="NUM">0</field></shadow><block type="spritescreate" id="sq$i*8=06w~+UK[i-#:Z"><value name="kind"><shadow type="spritekind" id="5|B;9nnT1xvZZ{)]f.4o"><field name="MEMBER">Player</field></shadow></value><value name="img"><shadow type="screen_image_picker" id="IE/5`9@ARm{fW)xmDn~~"><field name="img">img`
+. . . . . . f f f f f f . . . . 
+. . . . f f e e e e f 2 f . . . 
+. . . f f e e e e f 2 2 2 f . . 
+. . . f e e e f f e e e e f . . 
+. . . f f f f e e 2 2 2 2 e f . 
+. . . f e 2 2 2 f f f f e 2 f . 
+. . f f f f f f f e e e f f f . 
+. . f f e 4 4 e b f 4 4 e e f . 
+. . f e e 4 d 4 1 f d d e f . . 
+. . . f e e e 4 d d d d f . . . 
+. . . . f f e e 4 4 4 e f . . . 
+. . . . . 4 d d e 2 2 2 f . . . 
+. . . . . e d d e 2 2 2 f . . . 
+. . . . . f e e f 4 5 5 f . . . 
+. . . . . . f f f f f f . . . . 
+. . . . . . . f f f . . . . . . 
+`</field><data>{"commentRefs":[],"fieldData":{"img":null}}</data></shadow></value></block></value><next><block type="Sprite_blockCombine_set" id="xV3UGv,n8%(=KPtX?xjx"><field name="property">Sprite.ay@set</field><value name="mySprite"><block type="variables_get" id="[Gh75tXUqahn]PA.6T`g"><field name="VAR" id="aas0vFZOS:7cj%J|Wui}">プレイヤー</field></block></value><value name="value"><shadow type="math_number" id="F4SfaL0ML6(nS+,9/#fm"><field name="NUM">100</field></shadow></value><next><block type="mapplaceontile" id="y#mnW6+X8T[=O]]F;_po"><value name="sprite"><block type="variables_get" id="23o8KbV*(Txha|][Ulyz"><field name="VAR" id="aas0vFZOS:7cj%J|Wui}">プレイヤー</field></block></value><value name="loc"><shadow type="mapgettile" id="Ee6{ASkJxdi#y2%#qk=2"><value name="row"><shadow type="math_number" id="iCGJEC[Gu`)b|`MDOVed"><field name="NUM">6</field></shadow></value><value name="col"><shadow type="math_number" id="hbd#0G?Ib4kIfDh(.e9Y"><field name="NUM">0</field></shadow></value></shadow></value></block></next></block></next></block></statement></block><block type="function_definition" id="fGf(~H`4OVQ!QRKJzU#`" x="0" y="1557"><mutation name="タイルマップ初期化" functionid=",#*k6%RL[r)E=9%Iq#RJ"></mutation><field name="function_name">タイルマップ初期化</field><statement name="STACK"><block type="set_current_tilemap" id="4f1WrFtym97obG};7yG."><value name="tilemap"><shadow type="tiles_tilemap_editor" id="#xQ`=FQSy=|m4@r}L!bg"><field name="tilemap">tilemap`レベル1`</field><data>{"commentRefs":[],"fieldData":{"tilemap":"レベル1"}}</data></shadow></value></block></statement></block></xml>
